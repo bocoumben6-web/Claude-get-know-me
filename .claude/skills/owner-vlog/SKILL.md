@@ -91,4 +91,7 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
 - **Stumme B-Roll-Clips kurz halten** (Owner, 19.11.2026): je ca. 1,2–2 s, nur der beste Moment (Umarmung, Pommes füttern …).
   Clips, in denen geredet wird, behalten ihre Länge.
 - Clip-Enden prüfen: Kippt/schwenkt die Kamera am Ende weg, vorher schneiden (an einer Wortgrenze).
+- **Vlog 5 (29.11.2026):** Owner wollte **1,5x Tempo** und **Füllwörter raus** („so“, „ja“, „ne“, „also“, „ja, Mann“), damit es kürzer wird.
+  Werkzeug: `shorten.py` (SPEED, FILLER_CUTS im Plan). Füllwort-Spannen an der Lautstärke-Kurve setzen, Whisper-Wortzeiten liegen bis 0,4 s daneben.
+  Bei künftigen Vlogs anbieten bzw. nachfragen, ob das Standard werden soll.
 - Kein GTA-Switch, solange der Owner ihn nicht wieder freigibt; Whip-Pan als Übergang (19.11.2026).
