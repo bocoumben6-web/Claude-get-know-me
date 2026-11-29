@@ -30,7 +30,7 @@ items = []   # (kind, path, dur, seg)
 for i, s in enumerate(SEGMENTS):
     if s == "SWITCH":
         items.append(["switch", f"{T}/sw{i:02d}.mp4", SWITCH_LEN, None]); continue
-    c, a, b, mode = s
+    c, a, b, mode = s[:4]
     p = f"{T}/seg{i:02d}.mp4"
     n = round((b - a) * FPS)
     if not os.path.exists(p): run(*FF, "-ss", f"{a:.3f}", "-i", clip(c), "-filter_complex", vf_for(c), "-frames:v", str(n), "-an", *ENC, p)
@@ -128,7 +128,7 @@ fade = int(0.012 * SR)
 for t0, it in timeline:
     i0 = int(t0 * SR); n = int(it[2] * SR)
     if it[0] == "seg" and it[3][3] == "voice":
-        c, a, b, _ = it[3]; x = clean[c][int(a * SR):int(a * SR) + n].copy()
+        c, a, b, _ = it[3][:4]; x = clean[c][int(a * SR):int(a * SR) + n].copy()
         r = np.sqrt(np.mean(x[np.abs(x) > np.percentile(np.abs(x), 60)] ** 2)) + 1e-9
         x *= min(10 ** (-20 / 20) / r, 6.0)                   # Sätze ungefähr gleich laut
         w = np.ones(len(x)); w[:fade] = np.linspace(0, 1, fade); w[-fade:] = np.linspace(1, 0, fade)
@@ -245,12 +245,19 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,Bebas Neue,62,&H0038CCF0,&H0038CCF0,&H80000000,&H64000000,0,0,0,0,100,100,1,0,1,1.2,2.5,5,80,80,0,1
+Style: Label,Bebas Neue,58,&H0038CCF0,&H0038CCF0,&H00000000,&H00000000,0,0,0,0,100,100,2,0,3,14,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 for a, b, txt in ev:
     ass += f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\pos({W // 2},{int(H * 0.86)})}}{txt}\n"
+# Einblendung Ort/Uhrzeit (5. Feld eines Segments): fährt von links rein, 2,2 s
+for t0, it in timeline:
+    if it[0] == "seg" and len(it[3]) > 4 and it[3][4]:
+        a, b = t0 + 0.05, t0 + 2.25
+        ass += (f"Dialogue: 1,{ts(a)},{ts(b)},Label,,0,0,0,,"
+                f"{{\\move(-600,78,78,78,0,220)\\fad(0,180)}}{it[3][4]}\n")
 open(f"{T}/subs.ass", "w").write(ass)
 
 # ---------- 5. Export ----------
