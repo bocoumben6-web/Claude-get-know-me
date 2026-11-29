@@ -62,4 +62,16 @@ SUBS = None
 PROMPT = "Vlog. Lavish Pop-up, Symposia, Mustafa, Andi, Ben, LFDY, dm, QR-Code, Flanell."
 FIX = {"lelich": "Lavish", "levish": "Lavish", "undi": "Andi"}
 DROP = []
-REPLACE = []
+REPLACE = [
+    ("MORGEN", "GUTEN MORGEN"),
+    ("10 12 UHR", "10:12 UHR"),
+    ("UHR ZÄHLT", "UHRZEIT"),
+    ("JETZT WO DIE ANDEREN", "BIS JETZT WO DIE ANDEREN"),
+    ("IHR HABT DAS SCHON MAL AUFGEBAUT", "HIER IST DAS SCHON MAL AUFGEBAUT"),
+    ("JETZT BESTELLT", "JETZT AUFGESTELLT"),
+    ("YEAH YEAH YEAH YEAH YEAH YEAH YEAH", "YEAH YEAH YEAH"),
+    ("WER ANDI ABFACKEN WILL", "WENN DER ANDI ABFACKEN WILL"),
+    ("NA GEKOCHT", "NA KLAR"),
+    ("UND KOMM ALSO", "ALSO"),
+    ("WANN ANDERS", "WOANDERS"),
+]
