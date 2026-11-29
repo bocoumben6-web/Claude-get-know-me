@@ -30,19 +30,19 @@ def L(label, segs):
 B, M = "11281", "11290"   # Dateinamen: Monat/Tag + Uhrzeit (Ben = iPhone 17 Pro, Mustafa = WhatsApp-Videos)
 SEGMENTS = [
     # BEN morgens
-    *L("BEN · 10:12", V("11281012180", 0.0, 23.0)),       # Guten Morgen ... Mustafa und Andi noch nicht wach ... vertreten Lavish
+    *L("BEN · FR 10:12", V("11281012180", 0.0, 23.0)),       # Guten Morgen ... Mustafa und Andi noch nicht wach ... vertreten Lavish
     "SWITCH",
-    *L("MUSTAFA", V("11290110441", 0.0, 10.5)),            # war schon im Gym ... ich weiß nicht, was der labert
+    *L("MUSTAFA · FR", V("11290110441", 0.0, 10.5)),            # war schon im Gym ... ich weiß nicht, was der labert
     "SWITCH",
-    *L("BEN · LFDY STORE · 14:43", V("11281443470", 0.0, 11.6)),   # Ich kann nicht mehr. Es ist zu viel los.
+    *L("BEN · LFDY STORE · FR 14:43", V("11281443470", 0.0, 11.6)),   # Ich kann nicht mehr. Es ist zu viel los.
     "SWITCH",
-    *L("MUSTAFA · DM · 16:13", V("11281613390", 0.0, 6.8)),         # ich bin hier am Arbeiten
+    *L("MUSTAFA · DM · FR 16:13", V("11281613390", 0.0, 6.8)),         # ich bin hier am Arbeiten
     *V("11281613500", 0.0, 4.6),                           # Plakate drucken, QR-Code
     *V("11281613560", 0.0, 4.8),                           # so sehen die Plakate aus ... treffen uns mit Andi
     *V("11290110440", 0.0, 2.0),                           # Auf dem Weg zu Andi
     *V("11290110442", 0.0, 7.0),                           # Andi, Andi, Andi (Auto)
     "SWITCH",
-    ("11281618050", 11.0, 14.5, "music", "SYMPOSIA POP-UP · 16:18"),
+    ("11281618050", 11.0, 14.5, "music", "SYMPOSIA POP-UP · FR 16:18"),
     *V("11290110443", 0.0, 12.5),                          # Wir bauen jetzt alles auf ... Ben, du musst mehr investieren
     *V("11281618160", 0.0, 5.0),                           # Das Ding haben wir aufgestellt ... for the culture
     *V("11281620330", 0.0, 13.5),                          # Endergebnis, Pieces, QR-Codes ... haben wir gekocht?
@@ -50,9 +50,9 @@ SEGMENTS = [
     ("11281621390", 3.5, 6.5, "music"),                    # Leute beim Pop-up
     ("11290110445", 3.0, 5.0, "music"),
     "SWITCH",
-    *L("BEN · LFDY STORE · 16:51", V("11281651140", 7.5, 13.7)),   # ist jetzt nicht mehr so viel los
+    *L("BEN · LFDY STORE · FR 16:51", V("11281651140", 7.5, 13.7)),   # ist jetzt nicht mehr so viel los
     "SWITCH",
-    *L("BEN · 01:02", V("11290102380", 0.0, 32.4)),       # Fazit: hat sich nicht gelohnt ... etwas anderer Vlog
+    *L("BEN · FR NACHT", V("11290102380", 0.0, 32.4)),       # Fazit: hat sich nicht gelohnt ... etwas anderer Vlog
 ]
 SWITCH_LEN = 0.4
 ROTATE = {}

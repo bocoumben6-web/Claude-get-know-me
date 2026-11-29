@@ -19,12 +19,18 @@ ENC = ["-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p"
 def clip(c): return f"{CLIPS}/IMG_{c}.MOV"
 
 # ---------- 1. Bild-Segmente ----------
+HDR2SDR = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+def is_hdr(c):
+    """iPhone-HDR (HLG/PQ) muss umgerechnet werden, sonst wirkt es wie ein starker Filter (Owner 18.11. und 29.11.2026)"""
+    tr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
+                         "-of", "csv=p=0", clip(c)], capture_output=True, text=True).stdout.strip()
+    return tr in ("arib-std-b67", "smpte2084")
 def vf_for(c):
     if c in PORTRAIT:
         return (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=45,eq=brightness=-0.08[bg];"
                 f"[b]scale=-2:{H}[fg];[bg][fg]overlay=(W-w)/2:0,setsar=1,fps={FPS}")
-    rot = ROTATE.get(c, "")
-    return f"[0:v]{rot + ',' if rot else ''}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}"
+    rot = ROTATE.get(c, ""); hdr = HDR2SDR if is_hdr(c) else ""
+    return f"[0:v]{hdr}{rot + ',' if rot else ''}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}"
 
 items = []   # (kind, path, dur, seg)
 for i, s in enumerate(SEGMENTS):
