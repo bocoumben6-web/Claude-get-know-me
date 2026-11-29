@@ -71,8 +71,15 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
 - Clips mit Musik im Original (Tanz/Flex) als stumme B-Roll behandeln, nicht untertiteln.
 - Immer zusätzlich eine **Handy-Fassung** (~6 Mbit/s, unter 100 MB) schicken: große Dateien lassen sich in der App nicht laden.
 
+## Einmaliges Format: Parallel-Vlog (29.11.2026, nur dieses Mal, NICHT Standard)
+- Zwei Erzähler: Owner (Arbeit im **LFDY Store**) und **Mustafa** (dm, Treffen mit Andi in **Giesing**, dann **Symposia Pop-up**).
+- Start mit dem Owner, dann nach Aufnahmezeit und Inhalt hin- und herschneiden, damit man sieht, was beide zur selben Zeit machen.
+- Wechsel per Whip-Pan + kurze Einblendung Ort · Uhrzeit (Bebas Neue, gelb), z. B. „LFDY STORE · 14:10“ / „SYMPOSIA POP-UP · 14:12“.
+- Wer welchen Clip gefilmt hat: an Gerätedaten (QuickTime-Modell) und Inhalt erkennen.
+
 ## Namen & Orte (vom Owner bestätigt)
-- Freunde: **Harouna**, Andi, Luis, Mustafa (filmt oft). Spracherkennung macht aus Harouna „Ronald/Haruna“.
+- Freunde: **Harouna**, Andi, Luis, Mustafa (filmt oft), Joel, Tidi (Kollege im Laden).
+- Arbeit des Owners: **LFDY Store** (Spracherkennung: „Elfdreit“, „LF2“, „F2I“). Spracherkennung macht aus Harouna „Ronald/Haruna“.
 - **Motorworld** (München, Autohalle). Spracherkennung hört „Motorhaut/Motoruhr“.
 
 ## Gelernte Regeln (wird laufend durch Feedback ergänzt)
