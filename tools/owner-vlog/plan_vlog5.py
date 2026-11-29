@@ -75,3 +75,14 @@ REPLACE = [
     ("UND KOMM ALSO", "ALSO"),
     ("WANN ANDERS", "WOANDERS"),
 ]
+
+# Owner 29.11.: Füllwörter raus + 1,5x Tempo (shorten.py)
+SPEED = 1.5
+FILLER_CUTS = [   # feste Spannen, an der Lautstärke-Kurve der Stimme gesetzt (Whisper-Zeiten lagen bis 0,4 s daneben)
+    (14.70, 15.45),    # Ja,
+    (28.41, 28.70),    # ne
+    (91.14, 91.44),    # ne?
+    (92.10, 92.46),    # ja, ja,
+    (107.80, 109.45),  # ne? (Oh) komm, also
+    (127.00, 127.75),  # Ja, Mann.
+]
