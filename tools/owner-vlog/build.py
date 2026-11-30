@@ -19,7 +19,10 @@ ENC = ["-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p"
 def clip(c): return f"{CLIPS}/IMG_{c}.MOV"
 
 # ---------- 1. Bild-Segmente ----------
-HDR2SDR = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+# Owner 30.11.2026: „nicht so hell, wie normal aufgenommen". Nur Tonemap war ~140/255 hell und flau;
+# mit gamma 0.85 / contrast 1.06 / saturation 1.08 ~120-130 wie ein normales iPhone-Video.
+HDR2SDR = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
+           "eq=gamma=0.85:contrast=1.06:saturation=1.08,")
 def is_hdr(c):
     """iPhone-HDR (HLG/PQ) muss umgerechnet werden, sonst wirkt es wie ein starker Filter (Owner 18.11. und 29.11.2026)"""
     tr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
