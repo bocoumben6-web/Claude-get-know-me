@@ -19,10 +19,22 @@ ENC = ["-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p"
 def clip(c): return f"{CLIPS}/IMG_{c}.MOV"
 
 # ---------- 1. Bild-Segmente ----------
-# Owner 30.11.2026: „nicht so hell, wie normal aufgenommen". Nur Tonemap war ~140/255 hell und flau;
-# mit gamma 0.85 / contrast 1.06 / saturation 1.08 ~120-130 wie ein normales iPhone-Video.
-HDR2SDR = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,"
-           "eq=gamma=0.85:contrast=1.06:saturation=1.08,")
+# Owner 30.11.2026 (2x): „zu hell, soll aussehen wie normal aufgenommen". Tonemap allein: 120-175/255 hell und flau.
+# Pro Clip messen und die Gamma so wählen, dass das Bild bei ca. 115 landet (helle Clips stärker, dunkle kaum).
+HDR_BASE = "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+def hdr_filter(c):
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", clip(c)],
+                               capture_output=True, text=True).stdout)
+    lum = []
+    for f in (0.2, 0.5, 0.8):
+        out = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{dur * f:.2f}", "-i", clip(c), "-frames:v", "1", "-vf",
+                              HDR_BASE + ",scale=320:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-f", "null", "-"],
+                             capture_output=True, text=True).stdout
+        lum += [float(l.split("=")[1]) for l in out.splitlines() if "YAVG" in l]
+    m = sum(lum) / max(len(lum), 1)
+    g = min(1.0, max(0.62, 1.0 - (m - 115) * 0.0062))     # 175 -> 0.63, 145 -> 0.81, 115 -> 1.0
+    print(f"HDR {c}: Helligkeit {m:.0f} -> gamma {g:.2f}")
+    return HDR_BASE + f",eq=gamma={g:.2f}:contrast=1.08:saturation=1.12,"
 def is_hdr(c):
     """iPhone-HDR (HLG/PQ) muss umgerechnet werden, sonst wirkt es wie ein starker Filter (Owner 18.11. und 29.11.2026)"""
     tr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
@@ -32,7 +44,7 @@ def vf_for(c):
     if c in PORTRAIT:
         return (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=45,eq=brightness=-0.08[bg];"
                 f"[b]scale=-2:{H}[fg];[bg][fg]overlay=(W-w)/2:0,setsar=1,fps={FPS}")
-    rot = ROTATE.get(c, ""); hdr = HDR2SDR if is_hdr(c) else ""
+    rot = ROTATE.get(c, ""); hdr = hdr_filter(c) if is_hdr(c) else ""
     return f"[0:v]{hdr}{rot + ',' if rot else ''}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}"
 
 items = []   # (kind, path, dur, seg)

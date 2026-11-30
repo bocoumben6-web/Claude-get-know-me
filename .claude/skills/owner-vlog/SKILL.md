@@ -95,6 +95,7 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
   Werkzeug: `shorten.py` (SPEED, FILLER_CUTS im Plan). Füllwort-Spannen an der Lautstärke-Kurve setzen, Whisper-Wortzeiten liegen bis 0,4 s daneben.
   Bei künftigen Vlogs anbieten bzw. nachfragen, ob das Standard werden soll.
 - **HDR (30.11.2026):** Owner filmt in 4K HDR. Umrechnung ist automatisch in `build.py` (HDR2SDR), danach etwas dunkler und kräftiger
-  (gamma 0.85, contrast 1.06, saturation 1.08). Ziel: sieht aus wie normal aufgenommen, Helligkeit ca. 120–130, nicht flau oder hell.
+  pro Clip automatisch (`hdr_filter`: Ziel-Helligkeit ca. 115/255, Gamma 0,62–1,0, Kontrast 1,08, Sättigung 1,12).
+  Owner fand 120–175 noch „zu hell“ (30.11.2026, zweimal). Ziel: wie normal aufgenommen, eher etwas dunkler.
 - **Vlog 6:** nur Füllwörter raus, **normales Tempo** (SPEED = 1.0). 1,5x war nur für Vlog 5.
 - Kein GTA-Switch, solange der Owner ihn nicht wieder freigibt; Whip-Pan als Übergang (19.11.2026).
