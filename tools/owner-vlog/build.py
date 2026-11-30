@@ -38,7 +38,7 @@ def hdr_filter(c):
 def is_hdr(c):
     """iPhone-HDR (HLG/PQ) muss umgerechnet werden, sonst wirkt es wie ein starker Filter (Owner 18.11. und 29.11.2026)"""
     tr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
-                         "-of", "csv=p=0", clip(c)], capture_output=True, text=True).stdout.strip()
+                         "-of", "csv=p=0", clip(c)], capture_output=True, text=True).stdout.strip().strip(",").split(",")[0]
     return tr in ("arib-std-b67", "smpte2084")
 def vf_for(c):
     if c in PORTRAIT:
