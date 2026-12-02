@@ -49,4 +49,11 @@ SUBS = None
 PROMPT = "Vlog. Lavish, LFDY, Versandtaschen, Müller, Beanies, Camo, Multicolor, Bestellung."
 FIX = {"levish": "Lavish", "fdy": "LFDY", "beans": "Beanies"}
 DROP = []
-REPLACE = []
+REPLACE = [
+    ("DIE TOLL AUSSEHEN", "DIE SEHEN TOLL AUS"),
+    ("EINE MIT BASIC", "EINMAL DIE BASIC"),
+    ("AUCH GEWÖHNLICH GEMACHT", "AUCH GEMÜTLICH GEMACHT"),
+    ("MULTICOLOR -BINI IM REIS", "MULTICOLOR-BEANIE IN WEISS"),
+    ("ALLE BINIS GEKOPPT", "ALLE BEANIES GEHOLT"),
+    ("ABER DAFÜR", "ABER DAFÜR MACHEN WIR DAS JETZT"),
+]
