@@ -55,8 +55,9 @@ PLAN = [
     # Takt 7–9: Beanie-Finale
     ("n06", 0.00, 4, 0.25, {}),
     ("n01", 2.00, 3, 1.0, {}),
-    ("n04", 0.40, 2, 0.5, {}),
-    ("n03", 0.05, 3, 0.6, {}),
+    # Owner 03.12.: letzte zwei Clips mit Training statt Posen
+    ("n02", 22.40, 2, 0.5, H),   # Kurzhanteln am Satzende fallen lassen, Slow-Mo
+    ("n04", 11.80, 3, 1.0, H),   # Curls frontal; gleiche Einstellung wie der Hook -> Loop
 ]
 MONTAGE_START = 8
 TEXT = ("04\\:23 AM", "DEC 03")  # echte Uhrzeit der VHS-Kamera
