@@ -63,3 +63,7 @@ Jacquard, Position (mittig vorne auf dem Cuff? seitlich?), Garn-/Fadenfarbe, Au�
   Fremde Produktfotos anderer Brands nur als Stil-Referenz verwenden, nie als Bildbasis.
 - **Tracksuit „Lavish Collective 24“ (Nov. 2026):** zwei komplette Sets (Set 1 = großer Brustprint, Set 2 = kleiner Brustprint, Hose gleich).
   Die „24“ an der Hose sitzt seitlich auf der Außennaht, von vorne und hinten sichtbar. Hellere Streifen in Designs = **Acid Wash**.
+- **Einheitliche Beanie-Optik (Owner, Dez. 2026):** Auch wenn der Owner echte Fotos einer neuen Beanie schickt, Website-Bilder
+  **nicht** als Foto-Ausschnitt liefern, sondern im gleichen Mockup-Look wie die anderen: gleiche Standard-Silhouette, Rippstrick,
+  weiches Licht, keine Knicke. Muster (z. B. Karo) aus dem Foto übernehmen (Kett-/Schuss-Profile messen, Köper nachbauen)
+  und auf die Standardform legen. Print-Position und -Richtung wie am echten Teil.
