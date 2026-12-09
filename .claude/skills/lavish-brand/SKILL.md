@@ -97,6 +97,31 @@ Kernsatz: **STREET CULTURE. CHARACTER. IDENTITY. ATTITUDE.** Im Zweifel Authenti
     Genaue Gestaltung (Hintergrund schwarz oder über dem letzten Bild, Größe, Dauer): [mit dem Owner am ersten Video abstimmen]
   - Das Logo zeigt die Formensprache der Brand: rau, handgemacht, nicht geometrisch-clean. Grafiken daran ausrichten.
 
+## Instagram-Feed: Foto-Stil (ENTWURF, vom Owner bestätigen lassen)
+Inspiration vom Owner (09.12.2026): **@seventyfouruniform**, Screenshot des Rasters:
+`beispiele/foto-inspiration/seventyfouruniform-grid.png`. Übernommen wird das **System**, nicht der Look 1:1.
+
+**Was ihren Feed ausmacht (aus dem Screenshot):**
+- **Zwei Figuren pro Bild:** vorne eine Person groß in Ganzkörper, nah an der Kamera, leicht von unten
+  mit Weitwinkel (Hose und Schuhe wirken dadurch groß). Hinten eine zweite, kleinere Figur an der Wand,
+  oft **dieselbe Person im selben Outfit** (Composite) oder ein zweites Model im gleichen Look.
+- **Immer dieselbe Kulisse:** flache Wand direkt hinter den Models (graue Betonwand, rote Ziegelwand mit Rolltor,
+  rote Wand, etwas Graffiti), Gehweg als Boden. Keine Tiefe und keine Ablenkung, das Outfit ist alles.
+- **Licht:** bedeckter Tageslicht-Himmel, weich, kein Blitz. Farben natürlich, kaum gegradet.
+- **Posen:** ernst, ruhig, kein Lächeln (Arme verschränkt, Hände in den Taschen, Hocke, Sitzen).
+- **Kein Text und kein Logo** auf den Outfit-Fotos. Die Marke steckt in den Pieces (die „74“ auf der Kleidung).
+- **Rhythmus im Raster:** meist Betonwand, ab und zu eine farbige Wand als Bruch, und dazwischen
+  **„Breakdown“-Posts**: freigestellte Models und Pieces auf hellgrauem Grund, mit dünnen Linien,
+  Buchstaben (A., B., C.) und kleinen Detail-Labels („Chenille Patch“, „Stainless Steel“) wie ein Tech-Pack oder Katalog.
+- Jeder Post ist ein **Karussell**. Im Raster wird hochkant zugeschnitten (3:4), also Format **4:5 oder 3:4** fotografieren.
+
+**Übersetzung in Lavish (Vorschlag):**
+- Aufbau übernehmen: Zwei-Figuren-Composite, flache Wand, Ganzkörper leicht von unten.
+- Kulisse auf die Lavish-Welt: Betonwände, Parkhaus, U-Bahn, Graffiti (siehe Guidelines).
+- Grading nach den Lavish-Guidelines statt ihrem hellen Neutral-Look: leicht entsättigt, tiefere Schwarztöne
+  mit Details, natürliche Haut, leicht kühl, dezentes 35mm-Korn. **Offen: Wie dunkel? Owner fragen.**
+- Breakdown-Posts im Lavish-Stil: Labels in Bebas Neue, Gelb (#F0CC38) als Akzent, Logo (L) klein oder gar nicht.
+
 ## Ton & Sprache
 - Sprache: **Deutsch.** Die Videos werden immer auf Deutsch gesprochen, Untertitel also auf Deutsch.
 - Stil: direkt, Straße, echt, nah an der Community
