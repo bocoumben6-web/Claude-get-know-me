@@ -97,7 +97,7 @@ Kernsatz: **STREET CULTURE. CHARACTER. IDENTITY. ATTITUDE.** Im Zweifel Authenti
     Genaue Gestaltung (Hintergrund schwarz oder über dem letzten Bild, Größe, Dauer): [mit dem Owner am ersten Video abstimmen]
   - Das Logo zeigt die Formensprache der Brand: rau, handgemacht, nicht geometrisch-clean. Grafiken daran ausrichten.
 
-## Instagram-Feed: Foto-Stil (ENTWURF, vom Owner bestätigen lassen)
+## Instagram-Feed: Foto-Stil
 Inspiration vom Owner (09.12.2026): **@seventyfouruniform**, Screenshot des Rasters:
 `beispiele/foto-inspiration/seventyfouruniform-grid.png`. Übernommen wird das **System**, nicht der Look 1:1.
 
@@ -118,13 +118,15 @@ Inspiration vom Owner (09.12.2026): **@seventyfouruniform**, Screenshot des Rast
 **Übersetzung in Lavish (Vorschlag):**
 - Aufbau übernehmen: Zwei-Figuren-Composite, flache Wand, Ganzkörper leicht von unten.
 - Kulisse auf die Lavish-Welt: Betonwände, Parkhaus, U-Bahn, Graffiti (siehe Guidelines).
-- Grading nach den Lavish-Guidelines statt ihrem hellen Neutral-Look: leicht entsättigt, tiefere Schwarztöne
-  mit Details, natürliche Haut, leicht kühl, dezentes 35mm-Korn. **Offen: Wie dunkel? Owner fragen.**
+- Grading: **clean raw** wie bei ihnen (Owner-Entscheidung 09.12.2026, siehe unten), kein Film-/Filter-Look.
 - **Haut-Retusche (Owner, 09.12.2026):** Hautunreinheiten (Pickel, Pusteln, Flecken) bei Fotos entfernen.
   Porenstruktur bleibt, kein Weichzeichner-/Plastik-Look. Augen, Lippen, Bart und Augenbrauen nicht anfassen.
-- Erster Foto-Look (Beanie-Shoot 09.12.2026): Wärme vom Kunstlicht etwas raus, Farben ca. 12 % entsättigt,
-  tiefere Schwarztöne, leicht kühle Schatten, feines Korn, leichte Vignette. Skript: `tools/foto-edit/edit.py`.
-  Fertige Fotos: `export/` (nicht im Repo). [Feedback des Owners abwarten]
+- **Foto-Look = „clean raw“ (Owner, 09.12.2026):** Fotos sollen aussehen, als wären sie sauber und roh
+  geschossen, also wie direkt aus der Kamera, nur korrigiert. **Kein Filter-Look:** kein Korn, keine Vignette,
+  keine kühle oder entsättigte Farbstimmung (ein erster Versuch damit war dem Owner zu viel).
+  Nur: Gelbstich vom Kunstlicht raus (Wand neutral grau), leichter Kontrast, dezente Schärfe, Haut-Retusche.
+  Das passt zu @seventyfouruniform. Für Fotos gilt das vor den Grading-Regeln der Video-Guidelines.
+  Skript: `tools/foto-edit/edit.py`. Fertige Fotos: `export/` (nicht im Repo).
 - Breakdown-Posts im Lavish-Stil: Labels in Bebas Neue, Gelb (#F0CC38) als Akzent, Logo (L) klein oder gar nicht.
 
 ## Ton & Sprache

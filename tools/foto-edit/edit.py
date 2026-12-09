@@ -37,29 +37,18 @@ def retouch(img,polys,dbg):
         cv2.imwrite(dbg,v)
     return out,int((m>0).sum())
 def grade(img,seed):
+    # "clean raw": wie direkt aus der Kamera, nur sauber korrigiert. Kein Korn, keine Vignette, kein Filter-Look.
     f=img.astype(np.float32)/255
     lab=cv2.cvtColor(f,cv2.COLOR_BGR2LAB); L,A,B=cv2.split(lab)
-    # neutralise tungsten warmth a bit, desaturate
-    B=B-0.32*np.clip(np.mean(B[L>60]),0,None)  # pull the warm cast toward neutral
-    A=A-0.15*np.mean(A[L>60])
-    A*=0.88; B*=0.88
-    # cool shadows
-    sh=np.clip(1-L/45,0,1); B-=3*sh
-    # S-curve: deeper blacks, keep details
-    x=L/100; y=x+0.18*np.sin(np.pi*(x-0.5))*0.0  # placeholder
-    y=np.where(x<0.5, 0.5*((2*x)**1.18), 1-0.5*((2*(1-x))**1.12))
-    y=0.015+0.975*y  # tiny lift so blacks keep detail
+    wall=L>60
+    B=B-0.5*np.mean(B[wall]); A=A-0.5*np.mean(A[wall])   # Kunstlicht-Gelbstich raus, Wand neutral grau
+    A*=0.95; B*=0.95
+    x=L/100
+    y=np.where(x<0.5, 0.5*((2*x)**1.06), 1-0.5*((2*(1-x))**1.04))  # nur leichter Kontrast
     L=y*100
     f=cv2.cvtColor(cv2.merge([L,A,B]),cv2.COLOR_LAB2BGR)
-    h,w=f.shape[:2]
-    # subtle vignette
-    yy,xx=np.mgrid[0:h,0:w]; r=np.sqrt(((xx-w/2)/(w/2))**2+((yy-h/2)/(h/2))**2)
-    f*=(1-0.12*np.clip(r-0.55,0,1)**1.5)[...,None]
-    # 35mm grain (luma), stronger in midtones
-    rng=np.random.default_rng(seed); g=rng.normal(0,1,(h,w)).astype(np.float32)
-    g=cv2.GaussianBlur(g,(0,0),0.7); g/=g.std()
-    lum=f.mean(2); amt=0.022*(0.45+np.clip(1-np.abs(lum-0.45)*1.6,0,1))
-    f+= (g*amt)[...,None]
+    # dezente Schaerfe, damit es knackig wie ein sauberes Foto wirkt
+    bl=cv2.GaussianBlur(f,(0,0),1.0); f=f+0.35*(f-bl)
     return np.clip(f*255,0,255).astype(np.uint8)
 os.makedirs(OUT,exist_ok=True); os.makedirs(W+'dbg',exist_ok=True)
 names=['5401','5420','5410','5393','5362','5376','5350','5335','5343','5352']
