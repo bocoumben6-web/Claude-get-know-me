@@ -54,4 +54,9 @@ SUBS = None
 PROMPT = "Vlog. Lavish, Beanies, Restock, Packstation, Orders, Tollwood, Geburtstag."
 FIX = {"levish": "Lavish", "bienen": "Beanies", "beans": "Beanies", "resort": "Restock", "tollwut": "Tollwood"}
 DROP = ["nigga"]
-REPLACE = []
+REPLACE = [
+    ("DAS MAL", "DAS MODEL"),
+    ("MEIN DANKE", "DANKE"),
+    ("TOLLWOOD MIT DEM GEBURTSTAG", "TOLLWOOD MIT DEN JUNGS GEBURTSTAG"),
+    ("ZEIT ZU HEUTE ESSEN", "HEUTE ESSEN"),
+]
