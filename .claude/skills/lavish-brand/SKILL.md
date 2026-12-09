@@ -120,6 +120,11 @@ Inspiration vom Owner (09.12.2026): **@seventyfouruniform**, Screenshot des Rast
 - Kulisse auf die Lavish-Welt: Betonwände, Parkhaus, U-Bahn, Graffiti (siehe Guidelines).
 - Grading nach den Lavish-Guidelines statt ihrem hellen Neutral-Look: leicht entsättigt, tiefere Schwarztöne
   mit Details, natürliche Haut, leicht kühl, dezentes 35mm-Korn. **Offen: Wie dunkel? Owner fragen.**
+- **Haut-Retusche (Owner, 09.12.2026):** Hautunreinheiten (Pickel, Pusteln, Flecken) bei Fotos entfernen.
+  Porenstruktur bleibt, kein Weichzeichner-/Plastik-Look. Augen, Lippen, Bart und Augenbrauen nicht anfassen.
+- Erster Foto-Look (Beanie-Shoot 09.12.2026): Wärme vom Kunstlicht etwas raus, Farben ca. 12 % entsättigt,
+  tiefere Schwarztöne, leicht kühle Schatten, feines Korn, leichte Vignette. Skript: `tools/foto-edit/edit.py`.
+  Fertige Fotos: `export/` (nicht im Repo). [Feedback des Owners abwarten]
 - Breakdown-Posts im Lavish-Stil: Labels in Bebas Neue, Gelb (#F0CC38) als Akzent, Logo (L) klein oder gar nicht.
 
 ## Ton & Sprache
