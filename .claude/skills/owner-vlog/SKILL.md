@@ -94,4 +94,8 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
 - **Vlog 5 (29.11.2026):** Owner wollte **1,5x Tempo** und **Füllwörter raus** („so“, „ja“, „ne“, „also“, „ja, Mann“), damit es kürzer wird.
   Werkzeug: `shorten.py` (SPEED, FILLER_CUTS im Plan). Füllwort-Spannen an der Lautstärke-Kurve setzen, Whisper-Wortzeiten liegen bis 0,4 s daneben.
   Bei künftigen Vlogs anbieten bzw. nachfragen, ob das Standard werden soll.
+- **TikTok-Urheberrecht (09.12.2026):** TikTok hat Vlog 8 wegen Musik geblockt: unter der Stimme lief Hintergrundmusik
+  (Zimmer, Bad, Einkaufszentrum). Ab jetzt in jedem Vlog `VOCALS_ONLY = True` (shorten.py trennt per demucs die Stimme ab,
+  nur reine Stimme + eigene Whooshes). Danach prüfen: Rest-Anteil nur noch an den Whoosh-Stellen.
+- **Vlog 8:** Sprech-Stellen 1,2x (`SPEED_VOICE = 1.2`), stumme Stellen normal. Ob das Standard wird: Owner fragen.
 - Kein GTA-Switch, solange der Owner ihn nicht wieder freigibt; Whip-Pan als Übergang (19.11.2026).

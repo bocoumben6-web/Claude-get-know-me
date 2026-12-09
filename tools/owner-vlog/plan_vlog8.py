@@ -60,3 +60,9 @@ REPLACE = [
     ("TOLLWOOD MIT DEM GEBURTSTAG", "TOLLWOOD MIT DEN JUNGS GEBURTSTAG"),
     ("ZEIT ZU HEUTE ESSEN", "HEUTE ESSEN"),
 ]
+
+# Owner 09.12.: TikTok meldet urheberrechtliche Sounds -> Musik unter der Stimme raus; Sprech-Stellen 1,2x
+VOCALS_ONLY = True
+SPEED = 1.0
+SPEED_VOICE = 1.2
+FILLER_CUTS = []

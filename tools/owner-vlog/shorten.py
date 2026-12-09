@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 P = importlib.import_module(os.environ.get("PLAN", "plan"))
 JOB = P.JOB; T = JOB + "/build"; OUT = JOB + "/export"
 SPEED = getattr(P, "SPEED", 1.5); CUTS = getattr(P, "FILLER_CUTS", [])
+SPEED_VOICE = getattr(P, "SPEED_VOICE", SPEED)       # Tempo nur für Sprech-Stellen (z. B. 1.2), Rest SPEED
+VOCALS_ONLY = getattr(P, "VOCALS_ONLY", False)       # Musik unter der Stimme entfernen (TikTok-Urheberrecht), per demucs
 W, H = 1920, 1080
 FONTDIR = os.path.abspath(os.path.dirname(__file__) + "/../../assets/fonts")
 words = json.load(open(f"{T}/auto_words.json"))          # [start, end, WORT, satzende]
@@ -19,7 +21,7 @@ tl = json.load(open(f"{T}/timeline.json")); TOTAL = tl["total"]
 import numpy as np, scipy.io.wavfile as _wf, re
 from faster_whisper import WhisperModel
 _sr, _a = _wf.read(f"{T}/voice16.wav"); _a = _a.astype(np.float32) / 32768
-_m = WhisperModel("large-v3", device="cpu", compute_type="int8")
+_m = WhisperModel("large-v3", device="cpu", compute_type="int8") if any(not isinstance(t, (list, tuple)) for t in CUTS) else None
 norm = lambda x: re.sub(r"[^a-zäöüß]", "", x.lower())
 cuts, drop = [], set()
 for t in CUTS:
@@ -46,24 +48,51 @@ for a, b in cuts:
     cur = max(cur, b)
 keep.append((cur, TOTAL))
 
+# Stücke an Segmentgrenzen teilen und jedem Stück sein Tempo geben (Sprech-Stellen SPEED_VOICE, Rest SPEED)
+bounds = []
+for t0, kind, dur, seg in tl["timeline"]:
+    bounds.append((t0, t0 + dur, SPEED_VOICE if (kind == "seg" and seg and seg[3] == "voice") else SPEED))
+pieces = []
+for a, b in keep:
+    for s0, s1, sp in bounds:
+        lo, hi = max(a, s0), min(b, s1)
+        if hi - lo > 0.02: pieces.append((lo, hi, sp))
 def remap(t):
-    """Zeit im Build -> Zeit im gekürzten Video (vor Tempo); in einem Schnitt -> Anfang des nächsten Stücks"""
+    """Zeit im Build -> Zeit im gekürzten Video; in einem Schnitt -> Anfang des nächsten Stücks"""
     acc = 0.0
-    for a, b in keep:
-        if t < a: return acc / SPEED
-        if t <= b: return (acc + t - a) / SPEED
-        acc += b - a
-    return acc / SPEED
+    for a, b, sp in pieces:
+        if t < a: return acc
+        if t <= b: return acc + (t - a) / sp
+        acc += (b - a) / sp
+    return acc
+
+# Musik unter der Stimme entfernen: Stimme per demucs trennen, nur die reine Stimme + eigene Sounds verwenden
+MIX = f"{T}/mix.wav"
+if VOCALS_ONLY:
+    voc = f"{T}/sep/htdemucs/voice_only/vocals.wav"
+    if not os.path.exists(voc):
+        subprocess.run(["python3", "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-o", f"{T}/sep", f"{T}/voice_only.wav"], check=True)
+    rd = lambda p: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", "48000", "-"],
+                                                capture_output=True, check=True).stdout, np.float32).astype(np.float64)
+    raw, vo, vc = rd(f"{T}/mix_raw.wav"), rd(f"{T}/voice_only.wav"), rd(voc)
+    n = min(len(raw), len(vo), len(vc)); sfx = raw[:n] - vo[:n]
+    g = np.sqrt((vo[:n] ** 2).mean()) / (np.sqrt((vc[:n] ** 2).mean()) + 1e-9)
+    mixv = np.clip(vc[:n] * g + sfx, -1, 1)
+    _wf.write(f"{T}/mix_vocals_raw.wav", 48000, (mixv * 32767).astype(np.int16))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{T}/mix_vocals_raw.wav", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                    "-ar", "48000", f"{T}/mix_vocals.wav"], check=True)
+    MIX = f"{T}/mix_vocals.wav"; print("Musik unter der Stimme entfernt (demucs)")
 
 # 2) Bild + Ton schneiden und beschleunigen (Tonhöhe bleibt: atempo). Stück für Stück -> wenig Speicher
 del _m; import gc; gc.collect()
 parts = []
-for k, (a, b) in enumerate(keep):
+for k, (a, b, sp) in enumerate(pieces):
     pth = f"{T}/short_{k:03d}.mkv"; parts.append(pth)
+    at = f",atempo={sp}" if sp != 1 else ""
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"{T}/video.mp4",
-                    "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", f"{T}/mix.wav", "-map", "0:v", "-map", "1:a",
-                    "-vf", f"setpts=(PTS-STARTPTS)/{SPEED},fps=30",
-                    "-af", f"afade=t=in:d=0.008,afade=t=out:st={max(0, b - a - 0.008):.3f}:d=0.008,atempo={SPEED}",
+                    "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", MIX, "-map", "0:v", "-map", "1:a",
+                    "-vf", f"setpts=(PTS-STARTPTS)/{sp},fps=30",
+                    "-af", f"afade=t=in:d=0.008,afade=t=out:st={max(0, b - a - 0.008):.3f}:d=0.008{at}",
                     "-c:v", "libx264", "-crf", "14", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "-ar", "48000", pth], check=True)
 open(f"{T}/short_list.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{T}/short_list.txt", "-c", "copy", f"{T}/short.mkv"], check=True)
