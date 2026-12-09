@@ -34,7 +34,7 @@ SEGMENTS = [
     ("5304", 30.0, 32.0, "music"),    # fertig
     "SWITCH",
     *V("5421", 3.5, 11.6),            # Packstation, Orders wegschicken
-    *V("5422", 7.5, 22.0),            # Ich muss aber dazu sagen ... Bruder hat mein Handy ...
+    ("5422", 2.2, 4.0, "music"),      # Packstation (Erklärung mit dem Handy raus, Owner: egal)
     ("5423", 0.5, 2.5, "music"),      # Paket einscannen (quer gedreht)
     "SWITCH",
     *V("5424", 0.7, 6.0),             # Kette fürs Fit
