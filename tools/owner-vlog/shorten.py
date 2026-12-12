@@ -114,10 +114,24 @@ for gi, g in enumerate(groups):
         a = w[0]; b = g[k + 1][0] if k + 1 < len(g) else min(w[1] + 0.25, nxt)
         if b - a >= 0.03:
             ass += f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\pos({W // 2},{int(H * 0.86)})}}{' '.join(x[2] for x in g[:k + 1])}\n"
+TITLE = getattr(P, "TITLE", None)
+if TITLE:
+    first = next(remap(t0) for t0, kind, dur, seg in tl["timeline"] if kind == "seg" and seg and seg[3] == "voice")
+    a, b = first + 0.1, first + 2.6
+    ass += f"Dialogue: 2,{ts(a)},{ts(b)},Title,,0,0,0,,{{\\pos({W // 2},{int(H * 0.16)})\\fad(120,200)}}{TITLE[0]}\n"
+    sub = TITLE[1]; step = 0.8 / max(len(sub), 1)
+    for k in range(1, len(sub) + 1):
+        a2 = a + 0.3 + (k - 1) * step; b2 = a + 0.3 + k * step if k < len(sub) else b
+        ass += f"Dialogue: 2,{ts(a2)},{ts(b2)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.16) + 160})}}{sub[:k]}\n"
 for t0, kind, dur, seg in tl["timeline"]:
     if kind == "seg" and seg and len(seg) > 4 and seg[4]:
         a = remap(t0) + 0.03
-        ass += f"Dialogue: 1,{ts(a)},{ts(a + 1.6)},Label,,0,0,0,,{{\\move(-600,78,78,78,0,160)\\fad(0,140)}}{seg[4]}\n"
+        if "|" in seg[4]:
+            tm, act = seg[4].split("|", 1)
+            ass += f"Dialogue: 2,{ts(a)},{ts(a + 2.4)},ChapT,,0,0,0,,{{\\pos({W // 2},{int(H * 0.14)})\\fad(150,250)}}{tm}\n"
+            ass += f"Dialogue: 2,{ts(a + 0.15)},{ts(a + 2.4)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.14) + 105})\\fad(150,250)}}{act}\n"
+        else:
+            ass += f"Dialogue: 1,{ts(a)},{ts(a + 1.6)},Label,,0,0,0,,{{\\move(-600,78,78,78,0,160)\\fad(0,140)}}{seg[4]}\n"
 open(f"{T}/subs_short.ass", "w").write(ass)
 
 name = getattr(P, "OUTNAME", "vlog.mp4").replace(".mp4", "_kurz.mp4")

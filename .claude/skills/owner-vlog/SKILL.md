@@ -57,6 +57,14 @@ Footballer + Brandowner (@boazclothing), 29 s, hochkant, nur Musik (kein Reden).
    ruhiger Schluss nachts. Owner kann solche Shots gezielt mitfilmen.
 6. **Brand-Placement:** die eigene Marke kommt im Alltag vor (Shooting, Design am Laptop, Flatlay), ohne Verkaufs-CTA.
 
+**Owner 12.12.2026: ab dem nächsten Vlog Standard.** Umsetzung im Werkzeug:
+- Hook: im Plan als erste Segmente 15–20 Blitze `("CLIP", t, t + 0.1, "music")` (3 Frames, stärkste Bilder des Tages, nicht chronologisch).
+- Titel: `TITLE = ("DAY IN THE LIFE", "<Zeile>")` erscheint beim ersten Sprech-Clip, Zeile tippt sich ein. Zeile beim Owner bestätigen
+  (Vorschlag: „LFDY STORE + BUILDING LAVISH“).
+- Kapitel: 5. Feld eines Segments als `"10:12|VERSANDTASCHEN HOLEN"` (Uhrzeit beige groß, Tätigkeit gelb), Uhrzeit aus der Aufnahmezeit.
+  Gesicht möglichst frei lassen; bei Selfies mit Kopf ganz oben lieber kurz halten.
+- Stumme Strecken: ca. 1 Schnitt pro Sekunde.
+
 ## Übergang bei Ortswechsel (Stand 19.11.2026)
 **Owner-Entscheidung beim ersten Vlog: GTA-Switch raus, stattdessen eine „coole Transition“.** Umgesetzt als
 **Whip-Pan** (`whip_frames`): 12 Frames (0,4 s), altes Bild reißt nach links weg, neues zieht von rechts rein,

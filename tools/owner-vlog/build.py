@@ -255,6 +255,9 @@ WrapStyle: 2
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Sub,Bebas Neue,62,&H0038CCF0,&H0038CCF0,&H80000000,&H64000000,0,0,0,0,100,100,1,0,1,1.2,2.5,5,80,80,0,1
 Style: Label,Bebas Neue,58,&H0038CCF0,&H0038CCF0,&H00000000,&H00000000,0,0,0,0,100,100,2,0,3,14,0,7,0,0,0,1
+Style: ChapT,Bebas Neue,92,&H00E4F0FC,&H00E4F0FC,&H00000000,&H78000000,0,0,0,0,100,100,2,0,1,0,3,8,0,0,0,1
+Style: ChapA,Bebas Neue,58,&H0038CCF0,&H0038CCF0,&H00000000,&H78000000,0,0,0,0,100,100,2,0,1,0,3,8,0,0,0,1
+Style: Title,Bebas Neue,150,&H00E4F0FC,&H00E4F0FC,&H00000000,&H78000000,0,0,0,0,100,100,4,0,1,0,4,8,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -263,10 +266,25 @@ for a, b, txt in ev:
     ass += f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{{\\pos({W // 2},{int(H * 0.86)})}}{txt}\n"
 # Einblendung Ort/Uhrzeit (5. Feld eines Segments): fährt von links rein, 2,2 s
 for t0, it in timeline:
-    if it[0] == "seg" and len(it[3]) > 4 and it[3][4]:
+    if it[0] == "seg" and len(it[3]) > 4 and it[3][4] and "|" not in it[3][4]:
         a, b = t0 + 0.05, t0 + 2.25
         ass += (f"Dialogue: 1,{ts(a)},{ts(b)},Label,,0,0,0,,"
                 f"{{\\move(-600,78,78,78,0,220)\\fad(0,180)}}{it[3][4]}\n")
+# Referenz 2 (Day in the Life): Titel mit Tipp-Zeile nach dem Hook, Uhrzeit-Kapitel "10:12|VERSANDTASCHEN HOLEN"
+TITLE = globals().get("TITLE")        # ("DAY IN THE LIFE", "LFDY STORE + BUILDING LAVISH")
+if TITLE:
+    first = next(t0 for t0, it in timeline if it[0] == "seg" and it[3][3] == "voice")
+    a, b = first + 0.1, first + 2.8
+    ass += f"Dialogue: 2,{ts(a)},{ts(b)},Title,,0,0,0,,{{\\pos({W // 2},{int(H * 0.16)})\\fad(120,200)}}{TITLE[0]}\n"
+    sub = TITLE[1]; step = 0.9 / max(len(sub), 1)
+    for k in range(1, len(sub) + 1):                                   # Zeile tippt sich Buchstabe für Buchstabe ein
+        a2 = a + 0.35 + (k - 1) * step; b2 = a + 0.35 + k * step if k < len(sub) else b
+        ass += f"Dialogue: 2,{ts(a2)},{ts(b2)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.16) + 160})}}{sub[:k]}\n"
+for t0, it in timeline:
+    if it[0] == "seg" and len(it[3]) > 4 and it[3][4] and "|" in it[3][4]:
+        tm, act = it[3][4].split("|", 1); a, b = t0 + 0.05, t0 + 2.6
+        ass += f"Dialogue: 2,{ts(a)},{ts(b)},ChapT,,0,0,0,,{{\\pos({W // 2},{int(H * 0.14)})\\fad(150,250)}}{tm}\n"
+        ass += f"Dialogue: 2,{ts(a + 0.15)},{ts(b)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.14) + 105})\\fad(150,250)}}{act}\n"
 open(f"{T}/subs.ass", "w").write(ass)
 
 # ---------- 5. Export ----------
