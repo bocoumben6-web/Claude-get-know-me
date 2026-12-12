@@ -275,16 +275,16 @@ TITLE = globals().get("TITLE")        # ("DAY IN THE LIFE", "LFDY STORE + BUILDI
 if TITLE:
     first = next(t0 for t0, it in timeline if it[0] == "seg" and it[3][3] == "voice")
     a, b = first + 0.1, first + 2.8
-    ass += f"Dialogue: 2,{ts(a)},{ts(b)},Title,,0,0,0,,{{\\pos({W // 2},{int(H * 0.16)})\\fad(120,200)}}{TITLE[0]}\n"
+    ass += f"Dialogue: 2,{ts(a)},{ts(b)},Title,,0,0,0,,{{\\pos({W // 2},{int(H * 0.40)})\\fad(120,200)}}{TITLE[0]}\n"
     sub = TITLE[1]; step = 0.9 / max(len(sub), 1)
     for k in range(1, len(sub) + 1):                                   # Zeile tippt sich Buchstabe für Buchstabe ein
         a2 = a + 0.35 + (k - 1) * step; b2 = a + 0.35 + k * step if k < len(sub) else b
-        ass += f"Dialogue: 2,{ts(a2)},{ts(b2)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.16) + 160})}}{sub[:k]}\n"
+        ass += f"Dialogue: 2,{ts(a2)},{ts(b2)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.40) + 160})}}{sub[:k]}\n"
 for t0, it in timeline:
     if it[0] == "seg" and len(it[3]) > 4 and it[3][4] and "|" in it[3][4]:
         tm, act = it[3][4].split("|", 1); a, b = t0 + 0.05, t0 + 2.6
-        ass += f"Dialogue: 2,{ts(a)},{ts(b)},ChapT,,0,0,0,,{{\\pos({W // 2},{int(H * 0.14)})\\fad(150,250)}}{tm}\n"
-        ass += f"Dialogue: 2,{ts(a + 0.15)},{ts(b)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.14) + 105})\\fad(150,250)}}{act}\n"
+        ass += f"Dialogue: 2,{ts(a)},{ts(b)},ChapT,,0,0,0,,{{\\pos({W // 2},{int(H * 0.52)})\\fad(150,250)}}{tm}\n"
+        ass += f"Dialogue: 2,{ts(a + 0.15)},{ts(b)},ChapA,,0,0,0,,{{\\pos({W // 2},{int(H * 0.52) + 105})\\fad(150,250)}}{act}\n"
 open(f"{T}/subs.ass", "w").write(ass)
 
 # ---------- 5. Export ----------

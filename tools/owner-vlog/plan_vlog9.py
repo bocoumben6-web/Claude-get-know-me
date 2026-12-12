@@ -59,8 +59,15 @@ NOISE = {}
 SUBS = None
 PROMPT = "Vlog. Lavish, LFDY, Beanies, Orders, Express-Lieferung, Luis, Weihnachtsfeier, Bowling."
 FIX = {"levish": "Lavish", "bienen": "Beanies", "beans": "Beanies", "espresslieferung": "Expresslieferung"}
-DROP = []
-REPLACE = []
+DROP = ["linksmutsch"]
+REPLACE = [
+    ("EXPRESS -LIEFERUNG", "EXPRESS-LIEFERUNG"), ("EXPRESS -LIEFERUNG", "EXPRESS-LIEFERUNG"),
+    ("STORE -MANAGERIN", "STORE-MANAGERIN"),
+    ("JETZT VOR WEIHNACHTEN", "HEUTE VOR WEIHNACHTSFEIER"),
+    ("ARBEIT BALLEN", "ARBEIT BOWLEN"),
+    ("ICH GENIESSE DIESE RUNDE", "GENIESS DIESE RUNDE"),
+    ("DANACH GEWINNT ES", "DANACH GEWINNST DU"),
+]
 VOCALS_ONLY = True      # Musik unter der Stimme raus (TikTok)
 SPEED = 1.0
 SPEED_VOICE = 1.0
