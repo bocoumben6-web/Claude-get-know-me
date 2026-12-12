@@ -106,6 +106,7 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
 
 ## Namen & Orte (vom Owner bestätigt)
 - Freunde: **Harouna**, Andi, Luis, Mustafa (filmt oft), Joel, Tidi (Kollege im Laden).
+- Kunden (Express-Lieferungen, Vlog 9): **Samu**, **Maurus**. Kunden im Bild mit Namen einblenden (Balken oben links).
 - Arbeit des Owners: **LFDY Store** (Spracherkennung: „Elfdreit“, „LF2“, „F2I“). Spracherkennung macht aus Harouna „Ronald/Haruna“.
 - **Motorworld** (München, Autohalle). Spracherkennung hört „Motorhaut/Motoruhr“.
 

@@ -34,7 +34,7 @@ SEGMENTS = [
     *HOOK,
     *L("14:57|ORDERS VERPACKEN", V("5516", 0.0, 11.0)),       # wir verpacken jetzt Orders ... ich nehm euch mit durch den Tag
     *L("16:06|EXPRESS-LIEFERUNG", V("5519", 0.0, 10.4)),      # Express-Lieferung ... geben wir jetzt auf
-    *V("5520", 0.0, 6.8),                                     # Kunde der 1. Express-Lieferung redet (Owner: muss rein)
+    *L("SAMU", V("5520", 0.0, 6.8)),                                     # Kunde der 1. Express-Lieferung redet (Owner: muss rein)
     "SWITCH",
     *L("17:38|SHOOTING MIT LUIS", V("5525", 0.0, 4.4)),       # kleines Content mit Luis
     ("X001", 1.0, 2.6, "music"), ("X001", 7.5, 9.0, "music"),  # Beanies anprobieren
@@ -42,7 +42,7 @@ SEGMENTS = [
     "SWITCH",
     *L("19:00|ORDERS WEGBRINGEN", V("5598", 0.0, 13.5)),      # fertig geshootet ... Orders wegbringen ... bowlen mit der Arbeit
     ("5600", 0.0, 0.5, "music"),
-    *V("5602b", 0.0, 3.35),                                   # 2. Express-Lieferung: Kunde mit der Beanie auf (Owner-Upload)
+    *L("MAURUS", V("5602b", 0.0, 3.35)),                                   # 2. Express-Lieferung: Kunde mit der Beanie auf (Owner-Upload)
     "SWITCH",
     *L("19:48|TREFFEN MIT DER ARBEIT", V("5607", 0.0, 6.2)),         # Store-Managerin hat den ganzen Tag LFDY getragen
     ("5608", 0.5, 2.0, "music"),
@@ -59,7 +59,7 @@ PORTRAIT = set()
 NOISE = {}
 SUBS = None
 PROMPT = "Vlog. Lavish, LFDY, Beanies, Orders, Express-Lieferung, Luis, Weihnachtsfeier, Bowling."
-FIX = {"levish": "Lavish", "bienen": "Beanies", "beans": "Beanies", "espresslieferung": "Expresslieferung"}
+FIX = {"samen": "Samu", "levish": "Lavish", "bienen": "Beanies", "beans": "Beanies", "espresslieferung": "Expresslieferung"}
 DROP = ["linksmutsch", "weihnachtsfeier", "weihnachten"]   # Owner: "Weihnachtsfeier" nicht schreiben
 REPLACE = [
     ("EXPRESS -LIEFERUNG", "EXPRESS-LIEFERUNG"), ("EXPRESS -LIEFERUNG", "EXPRESS-LIEFERUNG"),
