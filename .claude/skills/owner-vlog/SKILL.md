@@ -38,6 +38,25 @@ Analysiert aus dem TikTok-Download (1024×576, 16:9 quer, 30 fps).
 - Musik läuft unter dem ganzen Video, Stimme darüber. In B-Roll-Strecken nur Musik.
 - Für unseren Export: Musik-Stellen **stumm** lassen (Owner legt Musik in der App drauf) + Zeitliste mitschicken.
 
+## Referenz 2: „Day in the Life“ (josueschmdt, TikTok, 12.12.2026, 60k Views, 6,4k Likes ≈ 10,6 %)
+Footballer + Brandowner (@boazclothing), 29 s, hochkant, nur Musik (kein Reden). Vom Owner zum Lernen geschickt.
+**Unsere Grundidee bleibt:** quer 16:9, und wenn der Owner redet, hört man ihn. Übernommen wird nur, was dazu passt:
+
+1. **Vorschau-Hook (0–1,3 s):** ca. 20 Blitz-Schnitte à 2–3 Frames (0,07–0,1 s) mit den stärksten Bildern des ganzen Tages
+   (Gym, Spiel, Produkt-Flatlay, Mirror-Selfie, Essen), erst danach startet der Tag. Bei uns: 1–1,5 s Blitz-Montage aus dem
+   eigenen Material, ohne Ton bzw. mit Whoosh, dann der erste Sprech-Clip.
+2. **Titel mit doppelter Identität:** „DAY IN THE LIFE“ groß, darunter tippt eine Zeile ein („PRO FOOTBALLER“, dann
+   „+ BUILDING A BRAND“). Bei uns z. B. „DAY IN THE LIFE“ + „LFDY STORE + BUILDING LAVISH“. Text vom Owner bestätigen lassen.
+3. **Uhrzeit-Kapitel:** bei jedem neuen Abschnitt zweizeilig mittig im oberen Drittel: Uhrzeit (z. B. „6:00“) + Tätigkeit
+   („Wake up + get ready“, „Practise 1+2“, „Link up + Shooting“, „Socialize“, „Last Work Session + Sleep“). Steht 1–3 s,
+   Fett, Weiß mit weichem Schatten. Bei uns im Lavish-Look (Bebas Neue, Beige/Gelb), Uhrzeit aus den Aufnahmedaten der Clips.
+   Werkzeug: die Einblendung aus `build.py` (5. Feld eines Segments) dafür nutzen.
+4. **Rhythmus:** B-Roll-Strecken im Takt geschnitten, ca. 1 Schnitt pro Sekunde, jede Einstellung ein Motiv.
+5. **Bildsprache:** Produkt-Flatlays von oben (Pieces + Accessoires auf grauem Boden), Mirror-Selfies im Aufzug,
+   POV-Shots (Füße/Hände), Establishing-Shots (Stadion, See, Wald), Laptop mit Design auf dem Bildschirm („Building a brand“),
+   ruhiger Schluss nachts. Owner kann solche Shots gezielt mitfilmen.
+6. **Brand-Placement:** die eigene Marke kommt im Alltag vor (Shooting, Design am Laptop, Flatlay), ohne Verkaufs-CTA.
+
 ## Übergang bei Ortswechsel (Stand 19.11.2026)
 **Owner-Entscheidung beim ersten Vlog: GTA-Switch raus, stattdessen eine „coole Transition“.** Umgesetzt als
 **Whip-Pan** (`whip_frames`): 12 Frames (0,4 s), altes Bild reißt nach links weg, neues zieht von rechts rein,
