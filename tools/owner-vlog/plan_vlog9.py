@@ -27,8 +27,8 @@ V = _autocut
 def L(label, segs):
     segs = list(segs); segs[0] = (*segs[0][:4], label); return segs
 def F(c, t): return (c, t, t + 0.1, "music")      # Hook-Blitz: 3 Frames
-HOOK = [F("X001", 2.0), F("5611", 3.0), F("5612", 5.0), F("5607", 3.0), F("X001", 8.0), F("5610", 6.5), F("5519", 1.3),
-        F("5620", 4.0), F("5598", 2.0), F("5611", 6.0), F("5615", 4.0), F("X001", 11.0), F("5613", 2.0), F("5525", 2.0),
+HOOK = [F("X001", 2.0), F("5611", 3.0), F("5612", 5.0), F("5607", 3.0), F("5543", 2.5), F("5610", 6.5), F("5519", 1.3),
+        F("5620", 4.0), F("5598", 2.0), F("5611", 6.0), F("5615", 4.0), F("5544", 1.0), F("5613", 2.0), F("5525", 2.0),
         F("5608", 1.0), F("5520", 5.0), F("X001", 5.0), F("5614", 2.5)]
 SEGMENTS = [
     *HOOK,
@@ -37,7 +37,7 @@ SEGMENTS = [
     *L("SAMU", V("5520", 0.0, 6.8)),                                     # Kunde der 1. Express-Lieferung redet (Owner: muss rein)
     "SWITCH",
     *L("17:38|SHOOTING MIT LUIS", V("5525", 0.0, 4.4)),       # kleines Content mit Luis
-    ("X001", 1.0, 2.6, "music"), ("X001", 7.5, 9.0, "music"),  # Beanies anprobieren
+    ("5541", 1.0, 2.5, "music"), ("5543", 1.5, 3.0, "music"), ("5544", 0.6, 2.1, "music"),  # Shooting: drei Beanies (Owner-Upload)
     *V("5526", 0.0, 3.4),
     "SWITCH",
     *L("19:00|ORDERS WEGBRINGEN", V("5598", 0.0, 13.5)),      # fertig geshootet ... Orders wegbringen ... bowlen mit der Arbeit
