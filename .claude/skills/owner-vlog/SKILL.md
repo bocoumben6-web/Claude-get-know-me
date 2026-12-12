@@ -125,4 +125,6 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
   (Zimmer, Bad, Einkaufszentrum). Ab jetzt in jedem Vlog `VOCALS_ONLY = True` (shorten.py trennt per demucs die Stimme ab,
   nur reine Stimme + eigene Whooshes). Danach prüfen: Rest-Anteil nur noch an den Whoosh-Stellen.
 - **Vlog 8:** Sprech-Stellen 1,2x (`SPEED_VOICE = 1.2`), stumme Stellen normal. Ob das Standard wird: Owner fragen.
+- **Kunden/Express-Lieferungen (12.12.2026):** Wenn ein Kunde im Clip redet, kommt das rein. Clips, in denen man den Kunden mit dem
+  Piece sieht (z. B. Beanie auf), unbedingt verwenden (Social Proof). „Weihnachtsfeier“ nicht als Text einblenden (Owner).
 - Kein GTA-Switch, solange der Owner ihn nicht wieder freigibt; Whip-Pan als Übergang (19.11.2026).
