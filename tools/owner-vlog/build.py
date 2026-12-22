@@ -28,11 +28,16 @@ def is_hdr(c):
     tr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
                          "-of", "csv=p=0", clip(c)], capture_output=True, text=True).stdout.strip().strip(",").split(",")[0]
     return tr in ("arib-std-b67", "smpte2084")
-def vf_for(c):
+HYPE_SPEED = globals().get("HYPE_SPEED", 1.6)
+def vf_for(c, mode="music"):
     if c in PORTRAIT:
         return (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=45,eq=brightness=-0.08[bg];"
                 f"[b]scale=-2:{H}[fg];[bg][fg]overlay=(W-w)/2:0,setsar=1,fps={FPS}")
     rot = ROTATE.get(c, ""); hdr = hdr_filter(c) if is_hdr(c) else ""
+    if mode == "hype":
+        # Owner 22.12.: Training explosiver -> schneller (HYPE_SPEED), Punch-in der sich setzt, kurzer weißer Blitz
+        return (f"[0:v]{hdr}{rot + ',' if rot else ''}setpts=PTS/{HYPE_SPEED},scale={W}:{H}:force_original_aspect_ratio=increase,"
+                f"scale=w='{W}*(1+0.16*exp(-9*t))':h=-2:eval=frame,crop={W}:{H},fade=t=in:st=0:d=0.07:color=white,setsar=1,fps={FPS}")
     return f"[0:v]{hdr}{rot + ',' if rot else ''}scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}"
 
 items = []   # (kind, path, dur, seg)
@@ -41,8 +46,8 @@ for i, s in enumerate(SEGMENTS):
         items.append(["switch", f"{T}/sw{i:02d}.mp4", SWITCH_LEN, None]); continue
     c, a, b, mode = s[:4]
     p = f"{T}/seg{i:02d}.mp4"
-    n = round((b - a) * FPS)
-    if not os.path.exists(p): run(*FF, "-ss", f"{a:.3f}", "-i", clip(c), "-filter_complex", vf_for(c), "-frames:v", str(n), "-an", *ENC, p)
+    n = round((b - a) * FPS / (HYPE_SPEED if mode == "hype" else 1))
+    if not os.path.exists(p): run(*FF, "-ss", f"{a:.3f}", "-i", clip(c), "-filter_complex", vf_for(c, mode), "-frames:v", str(n), "-an", *ENC, p)
     items.append(["seg", p, n / FPS, s])
 
 # ---------- 2. GTA-Switch ----------
@@ -163,6 +168,8 @@ def put(tt, s, g):
 for t0, it in timeline:
     if it[0] != "switch": continue
     put(t0 + it[2] / 2 - 0.16, air(0.32), 0.40)             # ein Whoosh, Mitte des Risses
+for t0, it in timeline:                                       # Hype-Schnitte: dumpfer Schlag auf jeden Schnitt
+    if it[0] == "seg" and it[3][3] == "hype": put(t0, thump(85, 38, 0.25), 0.45)
 
 mix = voice + sfx
 def w24(p, x):
@@ -298,7 +305,7 @@ run(*FF, "-i", f"{T}/video.mp4", "-i", f"{T}/mix.wav", "-vf", f"subtitles={T}/su
 # Musik-Stellen (stumm) als Liste
 spans = []; inside = False
 for t0, it in timeline:
-    m = it[0] == "switch" or it[3][3] == "music"
+    m = it[0] == "switch" or it[3][3] != "voice"
     if m and not inside: spans.append([t0, t0 + it[2]]); inside = True
     elif m: spans[-1][1] = t0 + it[2]
     else: inside = False
