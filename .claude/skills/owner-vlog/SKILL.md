@@ -46,7 +46,7 @@ Footballer + Brandowner (@boazclothing), 29 s, hochkant, nur Musik (kein Reden).
    (Gym, Spiel, Produkt-Flatlay, Mirror-Selfie, Essen), erst danach startet der Tag. Bei uns: 1–1,5 s Blitz-Montage aus dem
    eigenen Material, ohne Ton bzw. mit Whoosh, dann der erste Sprech-Clip.
 2. **Titel mit doppelter Identität:** „DAY IN THE LIFE“ groß, darunter tippt eine Zeile ein („PRO FOOTBALLER“, dann
-   „+ BUILDING A BRAND“). Bei uns z. B. „DAY IN THE LIFE“ + „LFDY STORE + BUILDING LAVISH“. Text vom Owner bestätigen lassen.
+   „+ BUILDING A BRAND“). Bei uns „DAY IN THE LIFE“ + „BUILDING LAVISH“ (nicht LFDY).
 3. **Uhrzeit-Kapitel:** bei jedem neuen Abschnitt zweizeilig mittig im oberen Drittel: Uhrzeit (z. B. „6:00“) + Tätigkeit
    („Wake up + get ready“, „Practise 1+2“, „Link up + Shooting“, „Socialize“, „Last Work Session + Sleep“). Steht 1–3 s,
    Fett, Weiß mit weichem Schatten. Bei uns im Lavish-Look (Bebas Neue, Beige/Gelb), Uhrzeit aus den Aufnahmedaten der Clips.
@@ -59,8 +59,8 @@ Footballer + Brandowner (@boazclothing), 29 s, hochkant, nur Musik (kein Reden).
 
 **Owner 12.12.2026: ab dem nächsten Vlog Standard.** Umsetzung im Werkzeug:
 - Hook: im Plan als erste Segmente 15–20 Blitze `("CLIP", t, t + 0.1, "music")` (3 Frames, stärkste Bilder des Tages, nicht chronologisch).
-- Titel: `TITLE = ("DAY IN THE LIFE", "<Zeile>")` erscheint beim ersten Sprech-Clip, Zeile tippt sich ein. Zeile beim Owner bestätigen
-  (Vorschlag: „LFDY STORE + BUILDING LAVISH“).
+- Titel: `TITLE = ("DAY IN THE LIFE", "<Zeile>")` erscheint beim ersten Sprech-Clip, Zeile tippt sich ein. Standard-Zeile: **„BUILDING LAVISH“**
+  (Owner 23.12.2026: es geht um LAVISH, nicht um LFDY; LFDY nicht in den Titel).
 - Kapitel: 5. Feld eines Segments als `"10:12|VERSANDTASCHEN HOLEN"` (Uhrzeit beige groß, Tätigkeit gelb), Uhrzeit aus der Aufnahmezeit.
   Titel und Kapitel sitzen auf Brusthöhe (Titel 40 %, Kapitel 52 % der Bildhöhe), nie über dem Gesicht; Kapitel des ersten Clips kommt erst nach dem Titel.
 - Stumme Strecken: ca. 1 Schnitt pro Sekunde.
@@ -131,4 +131,5 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
 - **Training explosiv (22.12.2026):** Trainings-Clips als Segmente vom Typ `"hype"`: 1,6x Tempo, Punch-in (setzt sich in 0,3 s),
   kurzer weißer Blitz, dumpfer Schlag auf jeden Schnitt; 12–16 Schnitte à 0,8 s Quellmaterial im Wechsel der Übungen, am Ende eine
   Einstellung in normalem Tempo auslaufen lassen.
+- Private Gespräche mit Kumpels und interne Zahlen (z. B. „heute nur 4 Bestellungen“) nicht in den Vlog (Owner 23.12.2026).
 - Kein GTA-Switch, solange der Owner ihn nicht wieder freigibt; Whip-Pan als Übergang (19.11.2026).

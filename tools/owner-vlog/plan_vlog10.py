@@ -34,7 +34,7 @@ HOOK = [F("5858", 6.0), F("5845", 2.0), F("5857", 4.0), F("5842", 1.0), F("5856"
 SEGMENTS = [
     *HOOK,
     ("5840", 3.0, 4.6, "music"),                                   # Pakete packen
-    *L("13:41|ORDERS PACKEN", V("5841", 2.0, 21.7)),             # ich kann nicht mehr ... keine Kraft mehr ... sechs Bestellungen
+    *L("13:41|ORDERS PACKEN", V("5841", 2.0, 7.5)),              # ich kann nicht mehr ... keine Kraft mehr (Gespräch + "4 Bestellungen" raus, Owner)
     ("5839", 1.0, 2.6, "music"),                                   # Versandlabel
     "SWITCH",
     ("5843", 2.0, 3.5, "music", "14:10|PACKSTATION"),
@@ -50,7 +50,7 @@ SEGMENTS = [
     X("5856", 11.0), X("5857", 14.5), X("5858", 14.0, 1.0),
     ("5858", 16.4, 18.3, "music"),                                 # Ausklang in normalem Tempo
 ]
-TITLE = ("DAY IN THE LIFE", "LFDY STORE + BUILDING LAVISH")
+TITLE = ("DAY IN THE LIFE", "BUILDING LAVISH")   # Owner 23.12.: es geht um LAVISH, nicht LFDY
 SWITCH_LEN = 0.4
 ROTATE = {}
 PORTRAIT = set()
