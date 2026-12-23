@@ -48,7 +48,11 @@ SEGMENTS = [
     X("5857", 1.5), X("5856", 2.0), X("5858", 1.0), X("5857", 4.5), X("5848", 1.1, 0.8), X("5856", 6.0),
     X("5858", 4.0), X("5857", 8.0), X("5856", 9.5), X("5858", 7.5), X("5857", 12.0), X("5858", 11.0),
     X("5856", 11.0), X("5857", 14.5), X("5858", 14.0, 1.0),
-    ("5858", 16.4, 18.3, "music"),                                 # Ausklang in normalem Tempo
+    # Form zeigen (Owner-Upload IMG_5860): Ansage, Posen mit Cuts (hype), Satz zur Form als Schluss
+    *V("5860", 0.0, 4.1),                                          # Also wir sind fertig, ich zeig euch jetzt meine Form
+    X("5860", 5.0), X("5860", 8.4), X("5860", 10.2), X("5860", 12.0), X("5860", 13.6), X("5860", 15.4),
+    X("5860", 17.2), X("5860", 19.0), X("5860", 20.2), X("5860", 21.8), X("5860", 23.0), X("5860", 25.0),
+    *V("5860", 26.8, 33.4),                                        # Wir müssen noch in einen Cut reingehen ... und dann geht's weg
 ]
 TITLE = ("DAY IN THE LIFE", "BUILDING LAVISH")   # Owner 23.12.: es geht um LAVISH, nicht LFDY
 SWITCH_LEN = 0.4
@@ -57,7 +61,7 @@ PORTRAIT = set()
 NOISE = {}
 SUBS = None
 PROMPT = "Vlog. Lavish, Orders, Bestellungen, Packstation, Yoshi, Gym, Gameplan, Fahrrad, run it up."
-FIX = {"levish": "Lavish"}
+FIX = {"levish": "Lavish", "vorhaben": "Form"}
 DROP = []
 REPLACE = [
     ("2 -MINUTEN -BESTELLUNG", "2-MINUTEN-BESTELLUNG"),

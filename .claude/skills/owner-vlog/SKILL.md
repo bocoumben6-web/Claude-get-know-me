@@ -131,5 +131,6 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
 - **Training explosiv (22.12.2026):** Trainings-Clips als Segmente vom Typ `"hype"`: 1,6x Tempo, Punch-in (setzt sich in 0,3 s),
   kurzer weißer Blitz, dumpfer Schlag auf jeden Schnitt; 12–16 Schnitte à 0,8 s Quellmaterial im Wechsel der Übungen, am Ende eine
   Einstellung in normalem Tempo auslaufen lassen.
+- Flexen/Form zeigen (23.12.2026): Posen wie das Training mit schnellen Hype-Cuts, Ansage davor und Satz zur Form als Schluss.
 - Private Gespräche mit Kumpels und interne Zahlen (z. B. „heute nur 4 Bestellungen“) nicht in den Vlog (Owner 23.12.2026).
 - Kein GTA-Switch, solange der Owner ihn nicht wieder freigibt; Whip-Pan als Übergang (19.11.2026).
