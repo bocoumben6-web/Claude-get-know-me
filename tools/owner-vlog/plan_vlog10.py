@@ -59,7 +59,12 @@ SUBS = None
 PROMPT = "Vlog. Lavish, Orders, Bestellungen, Packstation, Yoshi, Gym, Gameplan, Fahrrad, run it up."
 FIX = {"levish": "Lavish"}
 DROP = []
-REPLACE = []
+REPLACE = [
+    ("2 -MINUTEN -BESTELLUNG", "2-MINUTEN-BESTELLUNG"),
+    ("FAHRRAD ZU DIENSTPUNKTEN", "FAHRRAD"),
+    ("EIN BISSCHEN LERNT", "EIN BISSCHEN LEERER WIRD"),
+    ("ODER JA LEISE OKAY SONST MANCHMAL WO NEIN", "NEIN"),
+]
 VOCALS_ONLY = True
 SPEED = 1.0
 SPEED_VOICE = 1.0

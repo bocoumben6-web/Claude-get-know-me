@@ -128,4 +128,7 @@ Ob der GTA-Switch später zurückkommt: offen. Der Owner wollte einen echten GTA
 - **Vlog 8:** Sprech-Stellen 1,2x (`SPEED_VOICE = 1.2`), stumme Stellen normal. Ob das Standard wird: Owner fragen.
 - **Kunden/Express-Lieferungen (12.12.2026):** Wenn ein Kunde im Clip redet, kommt das rein. Clips, in denen man den Kunden mit dem
   Piece sieht (z. B. Beanie auf), unbedingt verwenden (Social Proof). „Weihnachtsfeier“ nicht als Text einblenden (Owner).
+- **Training explosiv (22.12.2026):** Trainings-Clips als Segmente vom Typ `"hype"`: 1,6x Tempo, Punch-in (setzt sich in 0,3 s),
+  kurzer weißer Blitz, dumpfer Schlag auf jeden Schnitt; 12–16 Schnitte à 0,8 s Quellmaterial im Wechsel der Übungen, am Ende eine
+  Einstellung in normalem Tempo auslaufen lassen.
 - Kein GTA-Switch, solange der Owner ihn nicht wieder freigibt; Whip-Pan als Übergang (19.11.2026).
